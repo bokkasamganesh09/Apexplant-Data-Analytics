@@ -173,3 +173,35 @@ print(df.describe())
 
 print("\n========== CATEGORICAL SUMMARY ==========")
 print(df.describe(include="category"))
+
+
+
+
+
+# STEP 16: Create Histograms
+
+import matplotlib.pyplot as plt
+
+numerical_columns = ["Sales", "Quantity", "Discount", "Profit"]
+
+df[numerical_columns].hist(
+    figsize=(12, 8),
+    bins=30,
+    edgecolor="black"
+)
+
+plt.suptitle("Distribution of Numerical Variables")
+plt.tight_layout()
+
+
+# Save histogram chart
+output_folder = BASE_DIR / "reports" / "figures"
+output_folder.mkdir(parents=True, exist_ok=True)
+
+plt.savefig(
+    output_folder / "histograms.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
