@@ -205,3 +205,39 @@ plt.savefig(
 )
 
 plt.show()
+
+
+
+
+# STEP 17: Create Boxplots
+
+import matplotlib.pyplot as plt
+
+numerical_columns = ["Sales", "Quantity", "Discount", "Profit"]
+
+plt.figure(figsize=(12, 8))
+
+for i, column in enumerate(numerical_columns, 1):
+    plt.subplot(2, 2, i)
+
+    plt.boxplot(df[column])
+
+    plt.title(f"Boxplot of {column}")
+    plt.ylabel(column)
+    plt.grid(True)
+
+plt.suptitle("Boxplots of Numerical Variables")
+plt.tight_layout()
+
+# Save boxplots
+output_folder = BASE_DIR / "reports" / "figures"
+output_folder.mkdir(parents=True, exist_ok=True)
+
+plt.savefig(
+    output_folder / "boxplots.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
