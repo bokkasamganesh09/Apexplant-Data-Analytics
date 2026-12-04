@@ -241,3 +241,214 @@ plt.savefig(
 
 plt.show()
 
+
+
+
+
+# STEP 18: Create Bar Charts
+
+import matplotlib.pyplot as plt
+
+# 1. Sales by Category
+category_sales = df.groupby(
+    "Category", observed=True
+)["Sales"].sum().sort_values(ascending=False)
+
+# 2. Sales by Region
+region_sales = df.groupby(
+    "Region", observed=True
+)["Sales"].sum().sort_values(ascending=False)
+
+# 3. Sales by Segment
+segment_sales = df.groupby(
+    "Segment", observed=True
+)["Sales"].sum().sort_values(ascending=False)
+
+# Create three bar charts
+fig, axes = plt.subplots(1, 3, figsize=(16, 6))
+
+category_sales.plot(kind="bar", ax=axes[0])
+axes[0].set_title("Sales by Category")
+axes[0].set_ylabel("Total Sales")
+axes[0].tick_params(axis="x", rotation=45)
+
+region_sales.plot(kind="bar", ax=axes[1])
+axes[1].set_title("Sales by Region")
+axes[1].set_ylabel("Total Sales")
+axes[1].tick_params(axis="x", rotation=45)
+
+segment_sales.plot(kind="bar", ax=axes[2])
+axes[2].set_title("Sales by Segment")
+axes[2].set_ylabel("Total Sales")
+axes[2].tick_params(axis="x", rotation=45)
+
+plt.suptitle("Sales Analysis")
+plt.tight_layout()
+
+# Save chart
+output_folder = BASE_DIR / "reports" / "figures"
+output_folder.mkdir(parents=True, exist_ok=True)
+
+plt.savefig(
+    output_folder / "bar_charts.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
+# Print sales summaries
+print("\nSales by Category:")
+print(category_sales)
+
+print("\nSales by Region:")
+print(region_sales)
+
+print("\nSales by Segment:")
+print(segment_sales)
+
+
+
+
+
+# STEP 19: Correlation Heatmap
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Select numerical columns for analysis
+numerical_columns = [
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit"
+]
+
+# Calculate correlation
+correlation_matrix = df[numerical_columns].corr()
+
+# Create heatmap
+plt.figure(figsize=(10, 7))
+
+sns.heatmap(
+    correlation_matrix,
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f",
+    linewidths=0.5
+)
+
+plt.title("Correlation Heatmap of Superstore Data")
+plt.tight_layout()
+
+# Save heatmap
+output_folder = BASE_DIR / "reports" / "figures"
+output_folder.mkdir(parents=True, exist_ok=True)
+
+plt.savefig(
+    output_folder / "correlation_heatmap.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
+print("\nCorrelation Matrix:")
+print(correlation_matrix)
+
+
+
+
+
+
+# STEP 21: Monthly Sales Trend
+
+monthly_sales = df.groupby(
+    df["Order Date"].dt.to_period("M")
+)["Sales"].sum()
+
+plt.figure(figsize=(12, 6))
+
+plt.plot(
+    monthly_sales.index.astype(str),
+    monthly_sales.values,
+    marker="o"
+)
+
+plt.title("Monthly Sales Trend")
+plt.xlabel("Month")
+plt.ylabel("Total Sales")
+plt.xticks(rotation=45)
+plt.grid(True)
+plt.tight_layout()
+
+# Save the chart
+output_folder = BASE_DIR / "reports" / "figures"
+output_folder.mkdir(parents=True, exist_ok=True)
+
+plt.savefig(
+    output_folder / "monthly_sales_trend.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
+print("MONTHLY SALES:")
+print(monthly_sales)
+
+
+
+
+# STEP 22: Five Key Business Insights
+
+print("\n========== KEY BUSINESS INSIGHTS ==========")
+
+# 1. Total Sales
+total_sales = df["Sales"].sum()
+print("1. Total Sales:", round(total_sales, 2))
+
+# 2. Total Profit
+total_profit = df["Profit"].sum()
+print("2. Total Profit:", round(total_profit, 2))
+
+# 3. Best Performing Category
+category_sales = df.groupby(
+    "Category", observed=True
+)["Sales"].sum().sort_values(ascending=False)
+
+print("3. Best Sales Category:")
+print(category_sales)
+
+# 4. Best Performing Region
+region_sales = df.groupby(
+    "Region", observed=True
+)["Sales"].sum().sort_values(ascending=False)
+
+print("4. Best Sales Region:")
+print(region_sales)
+
+# 5. Most Profitable Sub-Category
+subcategory_profit = df.groupby(
+    "Sub-Category", observed=True
+)["Profit"].sum().sort_values(ascending=False)
+
+print("5. Most Profitable Sub-Category:")
+print(subcategory_profit.head())
+
+
+
+# STEP 23: BUSINESS INSIGHTS
+#
+# 1. Total sales reached $2,297,200.86.
+#
+# 2. Total profit reached $286,397.02.
+#
+# 3. Technology was the highest sales-generating
+#    category with $836,154.03.
+#
+# 4. The West region achieved the highest sales
+#    with $725,457.82.
+#
+# 5. Copiers was the most profitable sub-category,
+#    generating $55,617.82 in profit.
